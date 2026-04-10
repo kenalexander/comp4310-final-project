@@ -13,6 +13,8 @@ import {
   buildDailyMacroSeries,
   calculateCalorieRecommendation,
   calculateDailyTotals,
+  filterEntriesByDate,
+  formatLocalDateKey,
 } from "./utils/nutrition";
 import {
   addFoodEntry,
@@ -80,16 +82,16 @@ function App() {
     [profile],
   );
 
-  const totals = useMemo(() => calculateDailyTotals(entries), [entries]);
+  const todayKey = useMemo(() => formatLocalDateKey(new Date()), []);
+  const todayEntries = useMemo(
+    () => filterEntriesByDate(entries, todayKey),
+    [entries, todayKey],
+  );
+  const totals = useMemo(() => calculateDailyTotals(todayEntries), [todayEntries]);
   const chartData = useMemo(() => buildDailyMacroSeries(entries), [entries]);
   const todayCalories = useMemo(() => {
-    const todayKey = new Date().toISOString().slice(0, 10);
-
-    return entries.reduce((sum, entry) => {
-      const entryKey = entry.entryDate ?? entry.createdAt.slice(0, 10);
-      return entryKey === todayKey ? sum + entry.calories : sum;
-    }, 0);
-  }, [entries]);
+    return todayEntries.reduce((sum, entry) => sum + entry.calories, 0);
+  }, [todayEntries]);
 
   const handleProfileSave = async (nextProfile) => {
     if (!user) {

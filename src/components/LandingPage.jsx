@@ -42,7 +42,7 @@ function LandingPage({ onEnterApp }) {
           <p className="feature-kicker">Personal Guidance</p>
           <h2>Encourage awareness, not crash dieting.</h2>
           <p>
-            The tone and structure focus on building sustainable habits by helping
+            The application focuses on building sustainable habits by helping
             users understand what they eat each day rather than simply eating less.
           </p>
         </article>
@@ -85,10 +85,10 @@ function LandingPage({ onEnterApp }) {
 
         <article className="landing-panel">
           <p className="feature-kicker">Growth Path</p>
-          <h2>Built to expand with history and accounts later.</h2>
+          <h2>Support steady progress over time.</h2>
           <p>
-            The current foundation is ready for future upgrades like sign-in,
-            saved user history, and stronger weekly or monthly charts.
+            By tracking meals consistently, users can recognize patterns,
+            measure improvement, and build healthier habits that last.
           </p>
         </article>
       </section>

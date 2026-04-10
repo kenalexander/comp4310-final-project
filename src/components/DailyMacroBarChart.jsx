@@ -1,80 +1,88 @@
+import {
+  BarElement,
+  CategoryScale,
+  Chart as ChartJS,
+  Legend,
+  LinearScale,
+  Tooltip,
+} from "chart.js";
+import { Bar } from "react-chartjs-2";
+
+ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
+
 function DailyMacroBarChart({ data }) {
-  const maxValue = Math.max(
-    ...data.flatMap((day) => [day.protein, day.carbs, day.fat]),
-    10,
-  );
-  const scaleValues = [1, 0.75, 0.5, 0.25, 0].map((ratio) =>
-    Math.round(maxValue * ratio),
-  );
+  const chartData = {
+    labels: data.map((day) => day.shortLabel),
+    datasets: [
+      {
+        label: "Protein",
+        data: data.map((day) => day.protein),
+        backgroundColor: "#2f7f6f",
+        borderRadius: 8,
+      },
+      {
+        label: "Carbs",
+        data: data.map((day) => day.carbs),
+        backgroundColor: "#6d8f2c",
+        borderRadius: 8,
+      },
+      {
+        label: "Fat",
+        data: data.map((day) => day.fat),
+        backgroundColor: "#8a5a9e",
+        borderRadius: 8,
+      },
+    ],
+  };
+
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "top",
+        labels: {
+          color: "#52606d",
+          font: {
+            weight: "600",
+          },
+        },
+      },
+      tooltip: {
+        callbacks: {
+          label(context) {
+            return `${context.dataset.label}: ${context.parsed.y}g`;
+          },
+        },
+      },
+    },
+    scales: {
+      x: {
+        ticks: {
+          color: "#52606d",
+        },
+        grid: {
+          display: false,
+        },
+      },
+      y: {
+        beginAtZero: true,
+        ticks: {
+          color: "#7b8794",
+          callback(value) {
+            return `${value}g`;
+          },
+        },
+        grid: {
+          color: "rgba(123, 135, 148, 0.18)",
+        },
+      },
+    },
+  };
 
   return (
-    <div className="macro-chart">
-      <div className="chart-legend">
-        <span className="legend-item">
-          <span className="legend-swatch protein-swatch" />
-          Protein
-        </span>
-        <span className="legend-item">
-          <span className="legend-swatch carbs-swatch" />
-          Carbs
-        </span>
-        <span className="legend-item">
-          <span className="legend-swatch fat-swatch" />
-          Fat
-        </span>
-      </div>
-
-      <div className="macro-chart-frame">
-        <div className="macro-scale">
-          {scaleValues.map((value) => (
-            <span className="macro-scale-label" key={value}>
-              {value}g
-            </span>
-          ))}
-        </div>
-
-        <div className="macro-chart-grid">
-          {data.map((day) => (
-            <div className="macro-day" key={day.dateKey}>
-              <p className="macro-day-total">
-                {day.protein + day.carbs + day.fat}g total
-              </p>
-              <div className="macro-bars">
-                <div className="macro-bar-group">
-                  <span className="macro-bar-value">{day.protein}g</span>
-                  <div
-                    className="macro-bar protein-bar"
-                    style={{ height: `${(day.protein / maxValue) * 100}%` }}
-                    title={`Protein: ${day.protein}g`}
-                  />
-                </div>
-                <div className="macro-bar-group">
-                  <span className="macro-bar-value">{day.carbs}g</span>
-                  <div
-                    className="macro-bar carbs-bar"
-                    style={{ height: `${(day.carbs / maxValue) * 100}%` }}
-                    title={`Carbs: ${day.carbs}g`}
-                  />
-                </div>
-                <div className="macro-bar-group">
-                  <span className="macro-bar-value">{day.fat}g</span>
-                  <div
-                    className="macro-bar fat-bar"
-                    style={{ height: `${(day.fat / maxValue) * 100}%` }}
-                    title={`Fat: ${day.fat}g`}
-                  />
-                </div>
-              </div>
-              <div className="macro-day-meta">
-                <p className="macro-day-label">{day.shortLabel}</p>
-                <p className="macro-day-subtext">
-                  {day.protein}P / {day.carbs}C / {day.fat}F
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="chart-canvas-wrap bar-chart-wrap">
+      <Bar data={chartData} options={options} />
     </div>
   );
 }

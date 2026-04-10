@@ -8,6 +8,7 @@ import {
   where,
 } from "firebase/firestore";
 import { db } from "../lib/firebase";
+import { formatLocalDateKey } from "../utils/nutrition";
 
 export async function saveProfile(userId, profile) {
   if (!db) {
@@ -39,7 +40,7 @@ export async function seedDemoNutritionData(userId) {
     age: 24,
     heightCm: 170,
     weightKg: 72,
-    sex: "female",
+    sex: "male",
     activityLevel: "moderate",
     goal: "maintain",
   };
@@ -106,7 +107,7 @@ function buildDemoEntries(userId) {
     mealDate.setHours(12, 0, 0, 0);
     mealDate.setDate(mealDate.getDate() - offset);
 
-    const dateKey = mealDate.toISOString().slice(0, 10);
+    const dateKey = formatLocalDateKey(mealDate);
     const firstTemplate = templates[index % templates.length];
     const secondTemplate = templates[(index + 1) % templates.length];
 

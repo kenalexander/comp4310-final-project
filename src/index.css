@@ -348,72 +348,21 @@ select {
   gap: 20px;
 }
 
-.pie-chart-layout {
-  display: grid;
-  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
-}
-
-.pie-chart-wrap {
-  display: flex;
-  justify-content: center;
-}
-
-.pie-chart {
-  width: min(100%, 280px);
-  height: auto;
-  overflow: visible;
-}
-
-.pie-total-label {
-  fill: #7b8794;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.pie-total-value {
-  fill: #17324d;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.pie-legend {
-  display: grid;
-  gap: 14px;
-}
-
-.pie-legend-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.55);
-}
-
-.pie-legend-copy {
-  display: grid;
-  gap: 2px;
-}
-
-.pie-legend-label,
-.pie-legend-value {
-  margin: 0;
-}
-
-.pie-legend-label {
-  color: #17324d;
-  font-weight: 700;
-}
-
-.pie-legend-value {
-  color: #52606d;
-  font-size: 0.92rem;
-}
-
 .compact-heading {
   margin-bottom: 12px;
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.bar-chart-wrap {
+  height: 360px;
+}
+
+.pie-chart-canvas-wrap {
+  height: 280px;
 }
 
 .progress-ring-card {
@@ -453,155 +402,6 @@ select {
   margin: 0;
   text-align: center;
   color: #52606d;
-  font-weight: 600;
-}
-
-.macro-chart-frame {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: 16px;
-  align-items: stretch;
-}
-
-.macro-scale {
-  height: 320px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding: 6px 0 44px;
-}
-
-.macro-scale-label {
-  color: #7b8794;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.chart-legend {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #52606d;
-  font-weight: 600;
-}
-
-.legend-swatch {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-}
-
-.protein-swatch {
-  background: #2f7f6f;
-}
-
-.carbs-swatch {
-  background: #6d8f2c;
-}
-
-.fat-swatch {
-  background: #8a5a9e;
-}
-
-.macro-chart-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 14px;
-  align-items: end;
-  min-height: 320px;
-}
-
-.macro-day {
-  display: grid;
-  gap: 10px;
-  align-items: end;
-}
-
-.macro-day-total {
-  margin: 0;
-  text-align: center;
-  color: #17324d;
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-
-.macro-bars {
-  height: 260px;
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 8px;
-  border-radius: 18px;
-  background:
-    linear-gradient(
-      to top,
-      rgba(123, 135, 148, 0.12) 1px,
-      transparent 1px
-    );
-  background-size: 100% 25%;
-}
-
-.macro-bar-group {
-  width: min(52px, 100%);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-  align-items: center;
-  gap: 8px;
-}
-
-.macro-bar-value {
-  color: #52606d;
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.macro-bar {
-  width: 100%;
-  min-height: 6px;
-  border-radius: 12px 12px 4px 4px;
-}
-
-.protein-bar {
-  background: linear-gradient(180deg, #66b39a, #2f7f6f);
-}
-
-.carbs-bar {
-  background: linear-gradient(180deg, #a8c75d, #6d8f2c);
-}
-
-.fat-bar {
-  background: linear-gradient(180deg, #c287d9, #8a5a9e);
-}
-
-.macro-day-label {
-  margin: 0 0 4px;
-  text-align: center;
-  color: #17324d;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.macro-day-meta {
-  display: grid;
-  gap: 2px;
-}
-
-.macro-day-subtext {
-  margin: 0;
-  text-align: center;
-  color: #7b8794;
-  font-size: 0.76rem;
   font-weight: 600;
 }
 
@@ -890,21 +690,8 @@ select {
     grid-template-columns: 1fr;
   }
 
-  .graphs-duo,
-  .pie-chart-layout {
+  .graphs-duo {
     grid-template-columns: 1fr;
-  }
-
-  .macro-chart-frame {
-    grid-template-columns: 1fr;
-  }
-
-  .macro-scale {
-    display: none;
-  }
-
-  .macro-chart-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .landing-hero {

@@ -58,11 +58,18 @@ export function calculateDailyTotals(entries) {
   );
 }
 
+export function filterEntriesByDate(entries, dateKey) {
+  return entries.filter((entry) => {
+    const entryKey = entry.entryDate ?? formatLocalDateKey(new Date(entry.createdAt));
+    return entryKey === dateKey;
+  });
+}
+
 export function buildDailyMacroSeries(entries, days = 7) {
   const dailyMap = new Map();
 
   entries.forEach((entry) => {
-    const dateKey = entry.entryDate ?? formatDateKey(new Date(entry.createdAt));
+    const dateKey = entry.entryDate ?? formatLocalDateKey(new Date(entry.createdAt));
 
     if (!dailyMap.has(dateKey)) {
       dailyMap.set(dateKey, {
@@ -84,7 +91,7 @@ export function buildDailyMacroSeries(entries, days = 7) {
     date.setHours(0, 0, 0, 0);
     date.setDate(date.getDate() - (days - 1 - index));
 
-    const dateKey = formatDateKey(date);
+    const dateKey = formatLocalDateKey(date);
     const saved = dailyMap.get(dateKey) ?? {
       protein: 0,
       carbs: 0,
@@ -104,8 +111,11 @@ export function buildDailyMacroSeries(entries, days = 7) {
   });
 }
 
-function formatDateKey(date) {
-  return date.toISOString().slice(0, 10);
+export function formatLocalDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 export const sampleFoods = [
@@ -113,7 +123,7 @@ export const sampleFoods = [
     id: "1",
     name: "Greek Yogurt Bowl",
     servingSize: "1 bowl",
-    entryDate: formatDateKey(new Date()),
+    entryDate: formatLocalDateKey(new Date()),
     calories: 320,
     protein: 24,
     carbs: 34,
@@ -124,7 +134,7 @@ export const sampleFoods = [
     id: "2",
     name: "Chicken Rice Plate",
     servingSize: "1 plate",
-    entryDate: formatDateKey(new Date()),
+    entryDate: formatLocalDateKey(new Date()),
     calories: 540,
     protein: 42,
     carbs: 51,
