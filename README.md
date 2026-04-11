@@ -1,6 +1,6 @@
-# Nutrition Tracker Starter
+# CalorieCore
 
-Starter web app for tracking daily calories, serving sizes, and macros with React and Firebase.
+Web application for tracking daily calories, serving sizes, and macros with React and Firebase.
 
 ## Features included
 
@@ -39,7 +39,7 @@ Suggested Firestore collections:
 - `profiles`
 - `foodEntries`
 
-The starter uses a simple `demo-user` id for now. You can replace that later with Firebase Authentication.
+User profiles and meal data are stored with Firebase Authentication and Firestore.
 
 ## USDA food search setup
 

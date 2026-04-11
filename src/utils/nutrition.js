@@ -32,7 +32,7 @@ export function calculateCalorieRecommendation(profile) {
     fatTarget: Math.round((targetCalories * 0.25) / 9),
     message:
       goal === "lose"
-        ? "This starter uses a moderate deficit to encourage safer, more sustainable progress."
+        ? "This approach uses a moderate deficit to encourage safer, more sustainable progress."
         : goal === "gain"
           ? "Your target adds a modest calorie surplus while keeping macros visible."
           : "Your target focuses on maintaining weight while monitoring balance and consistency.",
